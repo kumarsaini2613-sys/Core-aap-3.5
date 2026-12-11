@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071a33"><title>BUDHANA ENERGY AUDIT PRO — Core</title>
+<meta name="theme-color" content="#071a33"><title>BUDHANA ENERGY AUDIT PRO — Core v0.5</title>
 <style>
 :root{--bg:#061326;--p:#0b203b;--p2:#102b4a;--line:#24496d;--cyan:#43d7ff;--green:#28dca4;--orange:#ffbd58;--red:#ff6d7e;--txt:#eff8ff;--muted:#94aecb}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#14385c 0,#07172c 48%,#040d1b 100%);color:var(--txt);font-family:Arial,"Noto Sans Devanagari",sans-serif}header{padding:14px 18px;background:#07172bf2;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{display:flex;gap:10px;align-items:center}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,#20c8ef,#2459ca);display:grid;place-items:center;font-size:23px}.brand h1{font-size:15px;letter-spacing:1px;margin:0}.brand small{font-size:9px;letter-spacing:2px;color:#8cb1d7}.pill{font-size:10px;border:1px solid #87652e;background:#382a14;color:#ffdc9c;padding:7px 9px;border-radius:30px;white-space:nowrap}
@@ -12,11 +12,20 @@ main{max-width:1200px;margin:auto;padding:17px}.hero{display:flex;justify-conten
 @media(max-width:420px){.notinggrid{grid-template-columns:1fr}.pill{font-size:9px}.card strong{font-size:19px}}
 </style></head>
 <body>
-<header><div class="brand"><div class="logo">⚡</div><div><h1>BUDHANA ENERGY AUDIT PRO</h1><small>CORE v0.2 • NOVEMBER ACCOUNT MODULE</small></div></div><div class="pill">CORE v0.2 • LOCAL MODE / CLOUD NOT ENABLED</div></header>
+<header><div class="brand"><div class="logo">⚡</div><div><h1>BUDHANA ENERGY AUDIT PRO</h1><small>CORE v0.5 • INCOMING-WISE BUSBAR LOSS + FIREBASE SYNC</small></div></div><div class="pill" id="cloudBadge">CLOUD: LOGIN REQUIRED</div></header>
+<section id="cloudGate" style="position:fixed;inset:0;z-index:99;background:#030b16ee;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(5px)">
+ <div style="width:min(440px,100%);background:linear-gradient(145deg,#0d2542,#091a30);border:1px solid #2b5b83;border-radius:18px;padding:22px;box-shadow:0 20px 60px #0009">
+  <div style="font-size:11px;color:#43d7ff;letter-spacing:2px">BUDHANA ENERGY AUDIT PRO</div><h2 style="margin:8px 0 4px">क्लाउड लॉगिन</h2><p class="muted">अपने अधिकृत Email और Password से Login करें। नया अकाउंट ऐप से नहीं बनेगा; Admin द्वारा Firebase में बनाया जाएगा।</p>
+  <div class="field" style="margin-top:14px"><label>Email</label><input id="cloudEmail" type="email" autocomplete="username" placeholder="अपना ईमेल लिखें"></div>
+  <div class="field" style="margin-top:10px"><label>Password</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="पासवर्ड"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button id="cloudLoginBtn">Login करें</button><button class="secondary" id="localOnlyBtn" type="button">अभी केवल इस मोबाइल पर खोलें</button></div>
+  <div id="authMessage" class="alert" style="margin-bottom:0">Firebase Authentication चालू होने पर Cloud Login उपलब्ध होगा।</div>
+ </div>
+</section>
 <main>
 <div class="hero"><div><div class="eyebrow">ENERGY AUDIT / METER READING</div><h2>सबस्टेशन एनर्जी ऑडिट</h2><div class="muted">मीटर मास्टर • MF गणना • 33 kV बनाम 11 kV • लॉस विश्लेषण</div></div>
-<div class="controls"><select id="station"></select><input id="month" type="month"><button onclick="loadRecord()">रिकॉर्ड खोलें</button></div></div>
-<div class="alert">महत्वपूर्ण: यह पहला Working Core Prototype है। Master data आपकी Excel Sheet4 से लिया गया है। चार MF खाली हैं—उनकी गणना रोकी गई है। SPARE और S/S प्रविष्टियाँ डिफॉल्ट रूप से कुल में शामिल नहीं हैं। सभी रीडिंग इसी ब्राउज़र में सेव होती हैं; Cloud Sync/Login अभी सक्रिय नहीं हैं।</div>
+<div class="controls"><select id="station"></select><input id="month" type="month"><button onclick="loadRecord()">रिकॉर्ड खोलें</button><button class="secondary" id="logoutBtn" style="display:none">Logout</button></div></div>
+<div class="alert">महत्वपूर्ण: v0.5 में Incoming-wise Busbar Loss जोड़ा गया है। हर Feeder को सही Incoming से जोड़ें; शुरुआती mapping meter list के क्रम से सुझाई गई है, इसे अपने नवंबर Flow Diagram/SLD से मिलाकर जाँचें। चार MF खाली हैं—उनकी गणना रोकी गई है। SPARE और S/S डिफॉल्ट रूप से कुल में शामिल नहीं हैं।</div>
 <section class="cards">
 <div class="card"><div class="k">33 kV RECEIVED ENERGY</div><strong class="cyan" id="v33">0.000</strong><small>MWh • सीधे दर्ज ऊर्जा</small></div>
 <div class="card"><div class="k">11 kV INCOMING TOTAL</div><strong id="vin">0.000</strong><small>MWh • Δ Reading × MF</small></div>
@@ -27,14 +36,15 @@ main{max-width:1200px;margin:auto;padding:17px}.hero{display:flex;justify-conten
 <div class="panel"><div class="ph"><h3>⚡ 33 kV → 11 kV तुलना</h3><span class="tag">LINE DIFFERENCE</span></div><div class="field"><label>33 kV प्राप्त ऊर्जा (MWh) — इस माह की कुल ऊर्जा</label><input id="energy33" type="number" step="0.001" placeholder="उदाहरण: 12450.000" oninput="recalc()"></div><p class="muted">33 kV − 11 kV Incoming = अंतर (MWh)। इसे मीटर अंतर के रूप में दिखाया जाएगा; अपने आप तकनीकी लाइन लॉस घोषित नहीं किया जाएगा।</p><div class="rowtools"><b class="cyan" id="lineDiff">0.000 MWh</b><span class="small" id="linePct">0.00%</span></div></div>
 <div class="panel"><div class="ph"><h3>📊 Busbar Loss Analysis</h3><span class="tag">AUTO CALCULATION</span></div><div class="rowtools"><strong class="orange" id="busDiff">0.000 MWh</strong><strong id="busPct">0.00%</strong></div><p class="muted">Busbar difference = 11 kV Incoming − सक्रिय Outgoing। प्रतिशत Incoming के आधार पर है। Negative difference अलग से दिखेगा और जाँच की जरूरत होगी।</p><div class="small" id="statusText">रीडिंग दर्ज होने पर परिणाम दिखाई देगा।</div></div>
 </section>
+<section class="panel" id="incomingLossPanel"><div class="ph"><h3>🔎 Incoming-wise Busbar Loss</h3><span class="tag">EACH INCOMING SEPARATELY</span></div><p class="small">हर Incoming के सामने उसी Incoming से जुड़े सक्रिय Outgoing Feeders का योग घटाया गया है। Feeder की Incoming Mapping नीचे Register में बदल सकते हैं। Mapping को वास्तविक SLD/Flow Diagram से जरूर मिलाएँ।</p><div class="tablewrap"><table style="min-width:650px"><thead><tr><th>Incoming</th><th>Incoming Energy (MWh)</th><th>Assigned Outgoing (MWh)</th><th>Busbar Loss (MWh)</th><th>Loss %</th><th>स्थिति</th></tr></thead><tbody id="incomingLossRows"><tr><td colspan="6">रीडिंग दर्ज होने पर परिणाम दिखाई देगा।</td></tr></tbody></table></div></section>
 <section class="panel"><div class="ph"><h3>🧮 Meter Reading Register</h3><div class="rowtools"><span class="tag">SOURCE: SHEET4</span><button class="secondary" onclick="saveRecord()">रीडिंग सेव करें</button><button class="secondary" onclick="exportCSV()">CSV Export</button></div></div>
 <div class="small" style="margin-bottom:9px">Previous और Current reading भरें। Energy = (Current − Previous) × MF(MWH)। जिन MF का मान खाली है, उनका परिणाम नहीं निकलेगा। Meter number और MF source Excel से जस के तस लिए गए हैं।</div>
-<div class="tablewrap"><table><thead><tr><th>शामिल</th><th>प्रकार</th><th>Incoming / Feeder</th><th>Meter No.</th><th>CT / LCTR</th><th>CT Connected</th><th>MF (MWh)</th><th>Previous</th><th>Current</th><th>Energy (MWh)</th><th>स्थिति</th></tr></thead><tbody id="meterRows"></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>शामिल</th><th>प्रकार</th><th>Incoming / Feeder</th><th>किस Incoming से जुड़ा है</th><th>Meter No.</th><th>CT / LCTR</th><th>CT Connected</th><th>MF (MWh)</th><th>Previous</th><th>Current</th><th>Energy (MWh)</th><th>स्थिति</th></tr></thead><tbody id="meterRows"></tbody></table></div>
 <div class="rowtools" style="margin-top:12px"><button onclick="saveRecord()">💾 इस माह की रीडिंग सेव करें</button><button class="secondary" onclick="backupJSON()">पूरा Backup JSON</button><span class="small" id="saveMsg">अभी तक सेव नहीं किया गया।</span></div>
 </section>
 
 <section class="panel" id="monthlyAccountPanel"><div class="ph"><h3>📘 मासिक Energy Account — नवंबर 2026</h3><div class="rowtools"><span class="tag">SOURCE: NOVEMBER SHEET-1</span><button class="secondary" onclick="saveMonthlyAccount()">सेव करें</button><button class="secondary" onclick="exportMonthlyAccount()">CSV Export</button></div></div>
-<div class="alert">मूल नवंबर Excel की Sheet-1 में 27 सबस्टेशन नाम हैं, लेकिन Energy के numeric cells खाली हैं। इसलिए कोई reading अपने-आप नहीं भरी गई है। नीचे मान दर्ज करने पर ऐप balance और प्रतिशत निकालेगा। यह मासिक सारांश है; Meter Reading Register अलग रहेगा।</div>
+<div class="alert">मूल नवंबर Excel की Sheet-1 में 27 नामित मासिक अकाउंट पंक्तियाँ हैं; यह 29 Flow Diagram सबस्टेशनों की संख्या नहीं है। Energy के numeric cells खाली हैं। इसलिए कोई reading अपने-आप नहीं भरी गई है। नीचे मान दर्ज करने पर ऐप balance और प्रतिशत निकालेगा। यह मासिक सारांश है; Meter Reading Register अलग रहेगा।</div>
 <div class="tablewrap"><table style="min-width:1180px"><thead><tr><th>क्रम</th><th>सबस्टेशन (मूल नाम)</th><th>Energy Received from Trans (MWh)</th><th>Energy Received at T/F (MWh)</th><th>Trans. & Transformation Loss (MWh)</th><th>Loss %</th><th>Energy Sentout 11kV/66kV (MWh)</th><th>Bus-Bar Loss (MWh)</th><th>Bus-Bar %</th><th>Total Loss (MWh)</th><th>Total %</th><th>Remark</th></tr></thead><tbody id="monthlyAccountRows"></tbody></table></div>
 <div class="rowtools" style="margin-top:10px"><strong class="cyan" id="monthlyAccountStatus">मासिक सारांश: अभी कोई मान दर्ज नहीं।</strong><span class="small">गणना: Trans Loss = C − D; Bus-Bar = D − G; Total = C − G. प्रतिशत क्रमशः C और D के आधार पर।</span></div></section>
 
@@ -67,42 +77,48 @@ function init(){
 function readSaved(){try{return JSON.parse(localStorage.getItem(key())||'{}')}catch(e){return {}}}
 function loadRecord(){
  const s=STATIONS[+$('station').value];const saved=readSaved();$('energy33').value=saved.energy33??'';
- currentRows=s.meters.map((m,i)=>({...m,index:i,active:saved.rows?.[i]?.active??m.defaultActive,prev:saved.rows?.[i]?.prev??'',curr:saved.rows?.[i]?.curr??''}));
+ let lastIncoming=null;currentRows=s.meters.map((m,i)=>{if(m.category==='incoming')lastIncoming=i;return {...m,index:i,active:saved.rows?.[i]?.active??m.defaultActive,prev:saved.rows?.[i]?.prev??'',curr:saved.rows?.[i]?.curr??'',incomingGroup:saved.rows?.[i]?.incomingGroup??(m.category==='incoming'?String(i):(lastIncoming===null?String(s.meters.findIndex(x=>x.category==='incoming')):String(lastIncoming)))};});
  renderMeters();recalc();$('saveMsg').textContent=saved.savedAt?'पिछला सेव रिकॉर्ड: '+new Date(saved.savedAt).toLocaleString('en-IN'):'नया मासिक रिकॉर्ड।';
 }
 function renderMeters(){
  $('meterRows').innerHTML=currentRows.map((m,i)=>`<tr>
 <td><input class="check" type="checkbox" ${m.active?'checked':''} onchange="setRow(${i},'active',this.checked)"></td>
-<td>${m.category==='incoming'?'INCOMING':'FEEDER'}</td><td>${esc(m.label)}</td><td>${esc(m.meterNo||'—')}</td><td>${esc(m.lctr||'—')}</td><td>${esc(m.ctConnected||'—')}</td>
+<td>${m.category==='incoming'?'INCOMING':'FEEDER'}</td><td>${esc(m.label)}</td><td>${m.category==='incoming'?'<span class="small">अपना Incoming</span>':`<select style="min-width:125px;padding:6px" onchange="setRow(${i},'incomingGroup',this.value)">${incomingOptions(m.incomingGroup)}</select>`}</td><td>${esc(m.meterNo||'—')}</td><td>${esc(m.lctr||'—')}</td><td>${esc(m.ctConnected||'—')}</td>
 <td>${m.mf===null?'<span class="flag">MF खाली</span>':fmt(m.mf)}</td>
 <td><input type="number" step="any" value="${esc(m.prev)}" placeholder="Previous" onchange="setRow(${i},'prev',this.value)"></td>
 <td><input type="number" step="any" value="${esc(m.curr)}" placeholder="Current" onchange="setRow(${i},'curr',this.value)"></td>
 <td class="num" id="energy_${i}">—</td><td id="state_${i}" class="small">${m.mf===null?'MF जाँचें':(m.active?'सक्रिय':'कुल से बाहर')}</td></tr>`).join('');
 }
-function setRow(i,k,v){currentRows[i][k]=v;recalc()}
+function incomingOptions(selected){return currentRows.map((m,i)=>m.category==='incoming'?`<option value="${i}" ${String(selected)===String(i)?'selected':''}>${esc(m.label)}</option>`:'').join('')}
+function setRow(i,k,v){currentRows[i][k]=v;if(k==='incomingGroup')renderMeters();recalc()}
 function energy(m){if(m.mf===null||m.prev===''||m.curr==='')return null;let d=Number(m.curr)-Number(m.prev);if(!Number.isFinite(d)||d<0)return null;return d*Number(m.mf)}
 function recalc(){
  let incoming=0,outgoing=0,incCount=0,outCount=0,invalid=0;
+ const groupStats={};
+ currentRows.forEach((m,i)=>{if(m.category==='incoming')groupStats[i]={label:m.label,incoming:null,outgoing:0,outCount:0,invalid:false};});
  currentRows.forEach((m,i)=>{let e=energy(m);let cell=$('energy_'+i),st=$('state_'+i);if(!m.active){if(cell)cell.textContent='—';if(st)st.textContent='कुल से बाहर';return}
- if(m.mf===null){invalid++;if(cell)cell.textContent='—';if(st)st.textContent='MF खाली — गणना रोकी';return}
- if(m.prev!==''&&m.curr!==''&&Number(m.curr)<Number(m.prev)){invalid++;if(cell)cell.textContent='रीडिंग कम';if(st)st.textContent='रीडिंग जाँचें';return}
+ if(m.mf===null){invalid++;if(cell)cell.textContent='—';if(st)st.textContent='MF खाली — गणना रोकी';if(m.category==='incoming'&&groupStats[i])groupStats[i].invalid=true;return}
+ if(m.prev!==''&&m.curr!==''&&Number(m.curr)<Number(m.prev)){invalid++;if(cell)cell.textContent='रीडिंग कम';if(st)st.textContent='रीडिंग जाँचें';if(m.category==='incoming'&&groupStats[i])groupStats[i].invalid=true;return}
  if(e===null){if(cell)cell.textContent='—';if(st)st.textContent='रीडिंग भरें';return}
  if(cell)cell.textContent=fmt(e);if(st)st.textContent='गणना हुई';
- if(m.category==='incoming'){incoming+=e;incCount++}else{outgoing+=e;outCount++}
+ if(m.category==='incoming'){incoming+=e;incCount++;if(groupStats[i])groupStats[i].incoming=e;}
+ else {outgoing+=e;outCount++;let g=groupStats[Number(m.incomingGroup)];if(g)g.outgoing+=e,g.outCount++;}
  });
  const e33=Number($('energy33').value||0),bus=incoming-outgoing,line=e33-incoming;
  $('v33').textContent=fmt(e33);$('vin').textContent=fmt(incoming);$('vout').textContent=fmt(outgoing);$('vloss').textContent=fmt(bus);
  $('lineDiff').textContent=fmt(line)+' MWh';$('linePct').textContent=(e33?fmt(line/e33*100)+'% of 33 kV':'—');
  $('busDiff').textContent=fmt(bus)+' MWh';$('busPct').textContent=(incoming?fmt(bus/incoming*100)+'%':'—');
+ const groups=Object.entries(groupStats);
+ $('incomingLossRows').innerHTML=groups.map(([idx,g])=>{const inc=g.incoming,loss=inc===null?null:inc-g.outgoing,pct=inc?loss/inc*100:null;return `<tr><td><b>${esc(g.label)}</b></td><td class=\"num\">${inc===null?'—':fmt(inc)}</td><td class=\"num\">${fmt(g.outgoing)}</td><td class=\"num ${loss!==null&&loss<0?'red':'orange'}\">${loss===null?'—':fmt(loss)}</td><td class=\"num\">${pct===null?'—':fmt(pct)+'%'}</td><td class=\"small\">${inc===null?'Incoming reading बाकी':g.outCount+' feeder जुड़े'}</td></tr>`}).join('')||'<tr><td colspan="6">इस स्टेशन में Incoming दर्ज नहीं है।</td></tr>';
  $('statusText').textContent=(bus<0?'Negative busbar difference — meter/time/MF/CT/phase mapping जाँचें।': 'अभी सक्रिय '+incCount+' incoming और '+outCount+' feeder entries गणना में शामिल हैं।')+' MF/reading जाँच हेतु '+invalid+' entry flagged.';
 }
 function saveRecord(){
- const data={energy33:$('energy33').value,rows:currentRows.map(m=>({active:m.active,prev:m.prev,curr:m.curr})),savedAt:new Date().toISOString()};
+ const data={energy33:$('energy33').value,rows:currentRows.map(m=>({active:m.active,prev:m.prev,curr:m.curr,incomingGroup:m.incomingGroup})),savedAt:new Date().toISOString()};
  localStorage.setItem(key(),JSON.stringify(data));$('saveMsg').textContent='सेव हो गया: '+new Date().toLocaleString('en-IN');
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function csvDownload(name,rows){const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-function exportCSV(){const s=STATIONS[+$('station').value];const out=[['Station',s.name],['Month',$('month').value],['33kV Received MWh',$('energy33').value],[],['Type','Feeder','Meter No','LCTR','CT Connected','MF MWh','Previous','Current','Energy MWh','Active']];currentRows.forEach(m=>out.push([m.category,m.label,m.meterNo,m.lctr,m.ctConnected,m.mf,m.prev,m.curr,energy(m),m.active]));csvDownload(`${s.name.replace(/\W+/g,'_')}_${$('month').value}_readings.csv`,out)}
+function exportCSV(){const s=STATIONS[+$('station').value];const out=[['Station',s.name],['Month',$('month').value],['33kV Received MWh',$('energy33').value],[],['Type','Feeder','Incoming Mapping','Meter No','LCTR','CT Connected','MF MWh','Previous','Current','Energy MWh','Active']];currentRows.forEach(m=>out.push([m.category,m.label,m.category==='incoming'?m.label:(currentRows[Number(m.incomingGroup)]?.label||''),m.meterNo,m.lctr,m.ctConnected,m.mf,m.prev,m.curr,energy(m),m.active]));csvDownload(`${s.name.replace(/\W+/g,'_')}_${$('month').value}_readings.csv`,out)}
 function backupJSON(){const backup={app:'BUDHANA ENERGY AUDIT PRO Core Prototype',version:'0.2',createdAt:new Date().toISOString(),stations:STATIONS,records:{},notings:JSON.parse(localStorage.getItem('beap_notings')||'[]')};for(let i=0;i<STATIONS.length;i++){const prefix=`beap_v01_${i}_`;for(let j=0;j<localStorage.length;j++){const k=localStorage.key(j);if(k&&k.startsWith(prefix))backup.records[k]=JSON.parse(localStorage.getItem(k))}}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));a.download='BUDHANA_ENERGY_AUDIT_BACKUP.json';a.click()}
 
 function monthlyKey(){return 'beap_v02_monthly_account_2026_11'}
@@ -168,4 +184,54 @@ function exportNovAll(){
 
 initNovSource();
 init();
-</script></body></html>
+</script><script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCL5mZElYVRqG8DfQYqx693uAPQK_iNh6k",
+  authDomain: "energy-acount.firebaseapp.com",
+  projectId: "energy-acount",
+  storageBucket: "energy-acount.firebasestorage.app",
+  messagingSenderId: "675818041511",
+  appId: "1:675818041511:web:651d88c5d80e09ad49ab82",
+  measurementId: "G-F2NVCFF10X"
+};
+const $ = id => document.getElementById(id);
+const gate=$('cloudGate'),msg=$('authMessage'),badge=$('cloudBadge'),logout=$('logoutBtn');
+let auth,db,currentUser=null,unsubscribe=null,saveTimer=null,applyingRemote=false,cloudReady=false,localOnly=false;
+const APP_PREFIXES=['beap_v01_','beap_v02_monthly_account_','beap_notings'];
+function appKeys(){return Object.keys(localStorage).filter(k=>APP_PREFIXES.some(p=>k.startsWith(p)));}
+function localPayload(){const data={};for(const k of appKeys()){try{data[k]=localStorage.getItem(k)}catch{}}return data;}
+function mergePayload(remote){let merged={...(remote||{})};for(const k of appKeys()){const v=localStorage.getItem(k);if(v!==null)merged[k]=v;}return merged;}
+function applyPayload(data){applyingRemote=true;try{for(const k of appKeys())localStorage.removeItem(k);for(const k of Object.keys(data||{})){if(APP_PREFIXES.some(p=>k.startsWith(p))&&typeof data[k]==='string')localStorage.setItem(k,data[k]);}location.reload();}finally{applyingRemote=false;}}
+function samePayload(a,b){const ka=Object.keys(a||{}).sort(),kb=Object.keys(b||{}).sort();return ka.length===kb.length&&ka.every((k,i)=>k===kb[i]&&a[k]===b[k]);}
+function status(t){if(badge)badge.textContent=t;}
+function queueSave(){if(!currentUser||!db||applyingRemote||localOnly)return;clearTimeout(saveTimer);status('CLOUD: SAVING…');saveTimer=setTimeout(async()=>{try{const ref=doc(db,'users',currentUser.uid,'appData','main');await setDoc(ref,{payload:localPayload(),updatedAt:serverTimestamp(),email:currentUser.email||''},{merge:true});status('CLOUD: SYNCED');}catch(e){status('CLOUD: SAVE ERROR');msg.textContent='Cloud सेव नहीं हुआ: '+e.message;}},900);}
+function startSync(user){currentUser=user;logout.style.display='inline-block';gate.style.display='none';status('CLOUD: CONNECTING…');const ref=doc(db,'users',user.uid,'appData','main');
+ getDoc(ref).then(async snap=>{
+   if(!snap.exists()){await setDoc(ref,{payload:localPayload(),updatedAt:serverTimestamp(),email:user.email||''});status('CLOUD: FIRST BACKUP SAVED');}
+   else {const remote=snap.data().payload||{};const merged=mergePayload(remote);const localCount=appKeys().length;const remoteCount=Object.keys(remote).length;
+     if(localCount===0&&remoteCount>0){applyPayload(remote);return;}
+     // Existing local keys are preserved; missing local keys are restored from cloud.
+     let changed=false;for(const [k,v] of Object.entries(remote)){if(localStorage.getItem(k)===null&&APP_PREFIXES.some(p=>k.startsWith(p))){localStorage.setItem(k,v);changed=true;}}
+     if(changed)location.reload();else queueSave();
+   }
+   if(unsubscribe)unsubscribe();
+   unsubscribe=onSnapshot(ref,s=>{if(!s.exists()||!currentUser||applyingRemote)return;const remote=s.data().payload||{};const local=localPayload();if(!samePayload(remote,local)){applyPayload(remote);}else status('CLOUD: LIVE');},e=>{status('CLOUD: RULES / NETWORK ERROR');msg.textContent=e.message;});
+ }).catch(e=>{status('CLOUD: SETUP REQUIRED');msg.textContent='Firestore अनुमति/डेटाबेस जाँचें: '+e.message;gate.style.display='flex';});
+}
+try{const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);cloudReady=true;
+ onAuthStateChanged(auth,user=>{if(unsubscribe){unsubscribe();unsubscribe=null;}if(user){msg.textContent='Login सफल: '+(user.email||'');startSync(user);}else{currentUser=null;logout.style.display='none';gate.style.display=localOnly?'none':'flex';status('CLOUD: LOGIN REQUIRED');}});
+}catch(e){msg.textContent='Firebase शुरू नहीं हुआ: '+e.message;}
+$('cloudLoginBtn').addEventListener('click',async()=>{const email=$('cloudEmail').value.trim(),password=$('cloudPassword').value;if(!email||!password){msg.textContent='Email और Password भरें।';return;}if(!cloudReady){msg.textContent='Firebase configuration उपलब्ध नहीं है।';return;}msg.textContent='Login जाँच रहे हैं…';try{await signInWithEmailAndPassword(auth,email,password);}catch(e){msg.textContent='Login नहीं हुआ: '+e.message;}});
+$('localOnlyBtn').addEventListener('click',()=>{localOnly=true;gate.style.display='none';status('LOCAL ONLY');});
+logout.addEventListener('click',async()=>{if(auth)await signOut(auth);localOnly=false;gate.style.display='flex';status('CLOUD: LOGGED OUT');});
+// Catch the app's existing localStorage saves without rewriting its reading forms.
+const originalSetItem=Storage.prototype.setItem;
+Storage.prototype.setItem=function(key,value){originalSetItem.call(this,key,value);if(this===localStorage&&APP_PREFIXES.some(p=>String(key).startsWith(p)))queueSave();};
+window.addEventListener('online',()=>{if(currentUser)queueSave();});
+window.addEventListener('beforeunload',()=>{if(currentUser&&!applyingRemote){try{clearTimeout(saveTimer);const ref=doc(db,'users',currentUser.uid,'appData','main');setDoc(ref,{payload:localPayload(),updatedAt:serverTimestamp()},{merge:true});}catch{}}});
+</script>
+</body></html>
