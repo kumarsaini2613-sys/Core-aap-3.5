@@ -24,32 +24,51 @@ main{max-width:1200px;margin:auto;padding:17px}.hero{display:flex;justify-conten
 .sld-item small{display:block;color:#b4d7ca;margin-top:3px}
 .sld-empty{color:#94aecb;text-align:center;font-size:10px;padding:8px}
 @media print{
- @page{size:A4 landscape;margin:10mm}
- body{background:#fff!important;color:#111!important;font-size:10px}
- header,#cloudGate,.hero .controls,.alert,.no-print,button,.controls,#logPanel{display:none!important}
- main{max-width:none;padding:0!important}
- .card,.panel{background:#fff!important;color:#111!important;box-shadow:none!important;border:1px solid #aaa!important;break-inside:avoid;margin:6px 0!important}
- .card strong,.panel h3,.ph h3,.small,.muted,.card .k,.card small,label{color:#222!important}
- .cards{grid-template-columns:repeat(4,1fr)!important}
- .grid{grid-template-columns:1fr 1fr!important}
- table{min-width:0!important;width:100%!important;font-size:8px!important}
+ @page{size:A4 landscape;margin:5mm}
+ html,body{width:100%!important;height:auto!important;max-height:190mm!important;overflow:hidden!important;background:#fff!important;color:#111!important;font-size:7px!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body>*{visibility:hidden!important}
+ header,#cloudGate{display:none!important}
+ main{visibility:visible!important;display:block!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;zoom:.82!important}
+ main>*{display:none!important;visibility:hidden!important}
+ main>.hero,main>.cards,main>.grid,#incomingLossPanel,#sldPanel{display:block!important;visibility:visible!important}
+ main>.hero{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0 0 5px!important;padding:0 0 4px!important;border-bottom:1px solid #555!important}
+ .hero h2{font-size:15px!important;margin:0!important;color:#111!important}
+ .hero .eyebrow,.hero .muted{color:#333!important;font-size:8px!important}
+ .hero .controls{display:none!important}
+ .cards{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;margin:5px 0!important}
+ .card,.panel{background:#fff!important;color:#111!important;box-shadow:none!important;border:1px solid #999!important;border-radius:3px!important;break-inside:avoid!important;page-break-inside:avoid!important;margin:2px 0!important;padding:4px!important}
+ .card .k,.card small,.card strong,.panel h3,.ph h3,.small,.muted,.card small,label,p{color:#222!important}
+ .card strong{font-size:15px!important}
+ .grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:5px!important;margin:4px 0!important}
+ .grid .panel{margin:0!important}
+ .ph{margin-bottom:3px!important}
+ .ph h3{font-size:10px!important}
+ p{font-size:7px!important;margin:3px 0!important}
+ #incomingLossPanel .small{font-size:7px!important}
+ table{min-width:0!important;width:100%!important;border-collapse:collapse!important;font-size:7px!important}
  th{position:static!important;background:#e8eef3!important;color:#111!important}
- td,th{padding:4px!important;border-color:#bbb!important;color:#111!important}
- input,select{border:0!important;background:transparent!important;color:#111!important;padding:0!important}
- .sld-wrap{background:#fff!important;border:1px solid #aaa!important}
+ td,th{padding:3px!important;border:1px solid #aaa!important;color:#111!important}
+ #sldPanel{margin-top:4px!important}
+ .sld-wrap{overflow:visible!important;background:#fff!important;border:1px solid #999!important;padding:5px!important}
  .sld-source,.sld-item,.sld-group{background:#fff!important;color:#111!important;border-color:#555!important}
  .sld-top,.sld-group h4{color:#111!important}
+ .sld-groups{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;align-items:start!important}
+ .sld-group{padding:3px!important;margin:0!important;break-inside:avoid!important;page-break-inside:avoid!important}
+ .sld-group h4{font-size:8px!important;margin:0 0 3px!important}
+ .sld-item{font-size:6px!important;padding:2px!important;margin:1px 0!important;overflow-wrap:anywhere!important}
+ .sld-item small{font-size:5px!important;color:#222!important}
  .sld-drop,.sld-busbar,.sld-group:before{background:#333!important;box-shadow:none!important}
- .sld-item small,.sld-empty{color:#333!important}
- #incomingLossPanel,#sldPanel{break-inside:avoid}
+ .sld-busbar{min-width:0!important;height:4px!important;margin-bottom:5px!important}
+ .sld-empty{color:#333!important;font-size:6px!important;padding:2px!important}
+ #printMeta{display:block!important;visibility:visible!important;font-size:9px!important;font-weight:bold!important;margin:0 0 4px!important;color:#111!important}
 }
 
 </style></head>
 <body>
-<header><div class="brand"><div class="logo">⚡</div><div><h1>BUDHANA ENERGY AUDIT PRO</h1><small>CORE v0.7 • INCOMING-WISE BUSBAR LOSS + FIREBASE SYNC</small></div></div><div class="pill" id="cloudBadge">CLOUD: LOGIN REQUIRED</div></header>
+<header><div class="brand"><div class="logo">⚡</div><div><h1>BUDHANA ENERGY AUDIT PRO</h1><small>CORE v0.9 • STATION-WISE ACCESS + PDF REPORT</small></div></div><div class="pill" id="cloudBadge">CLOUD: LOGIN REQUIRED</div></header>
 <section id="cloudGate" style="position:fixed;inset:0;z-index:99;background:#030b16ee;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(5px)">
  <div style="width:min(440px,100%);background:linear-gradient(145deg,#0d2542,#091a30);border:1px solid #2b5b83;border-radius:18px;padding:22px;box-shadow:0 20px 60px #0009">
-  <div style="font-size:11px;color:#43d7ff;letter-spacing:2px">BUDHANA ENERGY AUDIT PRO</div><h2 style="margin:8px 0 4px">क्लाउड लॉगिन</h2><p class="muted">अपने अधिकृत Email और Password से Login करें। नया अकाउंट ऐप से नहीं बनेगा; Admin द्वारा Firebase में बनाया जाएगा।</p>
+  <div style="font-size:11px;color:#43d7ff;letter-spacing:2px">BUDHANA ENERGY AUDIT PRO</div><h2 style="margin:8px 0 4px">क्लाउड लॉगिन</h2><p class="muted">अपने बिजलीघर या Admin का अधिकृत Email और Password डालें। स्टेशन लॉगिन में केवल अपना बिजलीघर खुलेगा।</p>
   <div class="field" style="margin-top:14px"><label>Email</label><input id="cloudEmail" type="email" autocomplete="username" placeholder="अपना ईमेल लिखें"></div>
   <div class="field" style="margin-top:10px"><label>Password</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="पासवर्ड"></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button id="cloudLoginBtn">Login करें</button><button class="secondary" id="localOnlyBtn" type="button">अभी केवल इस मोबाइल पर खोलें</button></div>
@@ -75,7 +94,7 @@ main{max-width:1200px;margin:auto;padding:17px}.hero{display:flex;justify-conten
 <section class="panel"><div class="ph"><h3>🧮 Meter Reading Register</h3><div class="rowtools"><span class="tag">SOURCE: SHEET4</span><button class="secondary" onclick="saveRecord()">रीडिंग सेव करें</button><button class="secondary" onclick="exportCSV()">CSV Export</button></div></div>
 <div class="small" style="margin-bottom:9px">Previous और Current reading भरें। Energy = (Current − Previous) × MF(MWH)। जिन MF का मान खाली है, उनका परिणाम नहीं निकलेगा। Meter number और MF source Excel से जस के तस लिए गए हैं।</div>
 <div class="tablewrap"><table><thead><tr><th>शामिल</th><th>प्रकार</th><th>Incoming / Feeder</th><th>किस Incoming से जुड़ा है</th><th>Meter No.</th><th>CT / LCTR</th><th>CT Connected</th><th>MF (MWh)</th><th>Previous</th><th>Current</th><th>Energy (MWh)</th><th>स्थिति</th></tr></thead><tbody id="meterRows"></tbody></table></div>
-<div class="rowtools" style="margin-top:12px"><button onclick="saveRecord()">💾 इस माह की रीडिंग सेव करें</button><button class="secondary" onclick="backupJSON()">पूरा Backup JSON</button><span class="small" id="saveMsg">अभी तक सेव नहीं किया गया।</span></div>
+<div class="rowtools" style="margin-top:12px"><button onclick="saveRecord()">💾 इस माह की रीडिंग सेव करें</button><button class="secondary" id="fullBackupBtn" onclick="backupJSON()">पूरा Backup JSON</button><span class="small" id="saveMsg">अभी तक सेव नहीं किया गया।</span></div>
 </section>
 
 <section class="panel" id="monthlyAccountPanel"><div class="ph"><h3>📘 मासिक Energy Account — नवंबर 2026</h3><div class="rowtools"><span class="tag">SOURCE: NOVEMBER SHEET-1</span><button class="secondary" onclick="saveMonthlyAccount()">सेव करें</button><button class="secondary" onclick="exportMonthlyAccount()">CSV Export</button></div></div>
@@ -83,7 +102,7 @@ main{max-width:1200px;margin:auto;padding:17px}.hero{display:flex;justify-conten
 <div class="tablewrap"><table style="min-width:1180px"><thead><tr><th>क्रम</th><th>सबस्टेशन (मूल नाम)</th><th>Energy Received from Trans (MWh)</th><th>Energy Received at T/F (MWh)</th><th>Trans. & Transformation Loss (MWh)</th><th>Loss %</th><th>Energy Sentout 11kV/66kV (MWh)</th><th>Bus-Bar Loss (MWh)</th><th>Bus-Bar %</th><th>Total Loss (MWh)</th><th>Total %</th><th>Remark</th></tr></thead><tbody id="monthlyAccountRows"></tbody></table></div>
 <div class="rowtools" style="margin-top:10px"><strong class="cyan" id="monthlyAccountStatus">मासिक सारांश: अभी कोई मान दर्ज नहीं।</strong><span class="small">गणना: Trans Loss = C − D; Bus-Bar = D − G; Total = C − G. प्रतिशत क्रमशः C और D के आधार पर।</span></div></section>
 
-<section class="panel"><div class="ph"><h3>📝 Daily Noting & Maintenance Register</h3><span class="tag">LOCAL LOGBOOK</span></div>
+<section class="panel" id="notingsPanel"><div class="ph"><h3>📝 Daily Noting & Maintenance Register</h3><span class="tag">LOCAL LOGBOOK</span></div>
 <div class="notinggrid">
 <div class="field"><label>तारीख</label><input type="date" id="logDate"></div>
 <div class="field"><label>सबस्टेशन</label><select id="logStation"></select></div>
@@ -110,14 +129,10 @@ function init(){
  $('station').addEventListener('change',loadRecord);$('month').addEventListener('change',loadRecord);loadRecord();renderLogs();renderMonthlyAccount();
 }
 function readSaved(){try{return JSON.parse(localStorage.getItem(key())||'{}')}catch(e){return {}}}
-
-// November 2026: Previous Reading values taken from the TOP reading row in each station's November Flow Diagram.
-// Key format: stationIndex|meterNumber. Existing user-entered Previous Readings are never overwritten.
-const NOV_PREVIOUS = {"0|HP3009302":2736.112,"0|HP3009281":210.623,"0|HP3009278":973.074,"0|HP3009279":2190.585,"0|HP3009301":736.526,"0|HP3009309":1262.569,"0|HP3009277":198.478,"0|HP3009191":1595.792,"1|HP3009344":1103.842,"1|HP3009348":3797.488,"1|HP3009343":1851.068,"1|HP3009259":380.397,"1|HP3009261":502.444,"1|HP3009345":502.444,"1|HP3009347":514.568,"1|HP3009260":514.568,"1|HP3009346":2846.232,"1|HP3009235":1570.979,"2|306202":15659.6,"2|HP3009209":744.551,"2|3020700":812092.1,"2|HP3009207":2286.462,"2|HP3009206":1143.967,"2|HP3009205":802.24,"3|HP3009190":452.707,"3|HP3009204":527.688,"3|HP3009325":402.062,"3|HP3001845":433.658,"3|HP3009327":433.658,"3|HP3009326":1006.848,"3|HP3009329":433.658,"3|HP3009330":793.379,"3|HP3009328":1139.677,"4|U0237774":433745.2,"4|HP3009197":1292.422,"4|HP3009196":2673.797,"4|HP3009195":1233.776,"4|HP3009198":630.967,"4|HP3009186":1333.122,"5|620324":223592.4,"5|HP3009267":1016.98,"5|HP3009270":1141.584,"6|U0238001":937472.4,"6|HP3009268":801.735,"6|HP3009349":373.944,"7|HP3008387":784.197,"7|HP3007416":716.368,"7|HP3007414":687.398,"7|HP3009251":485.087,"7|HP3007411":3436.203,"7|HP3007412":4704.726,"7|HP3008386":589.352,"7|HP3005837":1014.205,"8|U0237977":180675.3,"8|HP3009264":684.065,"8|620323":524916.7,"8|HP3009248":3533.758,"8|HP3009263":2024.798,"9|3020695":819426.3,"9|HP3009310":3190.211,"9|HP3009307":2683.359,"10|306483":446.226,"10|HP3009262":1867.911,"10|HP3009250":446.226,"10|HP3009247":505.796,"11|620124":921468.5,"11|HP3009314":2146.329,"11|HP3009315":974.476,"11|HP3009318":616.351,"12|303805":623.865,"12|HP3009305":5018.396,"12|HP3009306":411.65,"12|HP3009282":2354.688,"12|304147":52528.2,"12|HP3009304":623.865,"12|HP3009303":245.711,"13|HP3009299":1264.974,"13|HP3009236":560.531,"13|HP3009192":836.161,"13|HP3009300":973.338,"13|HP3009266":1340.462,"13|HP3009317":973.338,"13|HP3009238":1833.265,"13|HP3009284":973.338,"13|HP3009221":954.586,"13|HP3009283":3658.617,"13|HP3009287":625.421,"13|HP3009286":883.82,"13|HP3009285":797.175,"14|306395":57595.3,"14|HP3009337":1704.975,"14|HP3009290":1865.432,"14|XC422624":26801.5,"14|HP3009216":857.031,"15|WBBC2138":1225.681,"15|HP3009200":1225.681,"15|HP3009320":1997.949,"15|HP3009335":601.63,"15|HP3009258":506.959,"16|HP3009265":6214.3,"16|HP3009311":3594.624,"16|HP3009308":3112.745,"16|336630":6214.3,"16|HP3009187":3594.624,"16|HP3009234":2202.401,"16|HP3009312":3660.133,"16|HP3009188":94.581,"17|HP3009241":1034.274,"17|HP3009244":765.721,"17|HP3009245":1034.274,"17|HP3009243":691.561,"17|XC408984":19986,"17|HP3009242":2243.397,"17|HP3009246":600.281,"17|HP3009189":864.857,"18|X2044652":35622,"18|HP3009293":483.02,"18|HP3009229":580.679,"18|X2247381":956.212,"18|HP3009230":956.212,"18|HP3009232":579.77,"18|HP3009231":1328.391,"18|HP3009233":126.031,"19|HP3009218":676.95,"19|HP3009220":853.776,"20|XF468392":1795.498,"20|HP3009289":231304,"20|HP3009271":1795.498,"20|HP3009275":1223.153,"20|HP3009274":1223.153,"20|HP3009272":627.712,"20|HP3009273":627.712,"20|HRT75997":49919.6,"20|HP3009342":621.156,"20|HP3009341":659.64,"21|306442":119139.1,"21|HP3009313":3174.45,"21|HP3009316":0.141,"21|HP3009280":713.749,"21|306283":63250.1,"21|HP3009201":891.317,"21|HP3009202":656.624,"22|HP3009252":3281.458,"22|HP3009322":1605.729,"22|HP3009319":887.424,"22|HP3009321":3281.458,"22|HP3009324":511.484,"22|HP3009269":1419.404,"22|HP3009297":1056.775,"22|HP3009298":118.941,"22|HP3009323":3862.189,"23|306265":739.178,"23|HP3009296":482.504,"23|HP3009331":1537.12,"23|HP3009336":739.178,"23|306302":6390.2,"23|HP3009332":367.438,"24|306128":34665.4,"24|HP3009256":118.336,"24|HP3009253":1225.736,"24|HP3009254":431.568,"24|HP3009257":1212.027,"25|620341":445.14,"25|HP3006514":445.14,"25|HP3006513":437.906,"25|HP3006515":803.249,"25|HP3006512":768.272,"25|HP3006548":733.915,"26|306281":57883.1,"26|HP3009338":342.859,"26|HP3009339":509.592,"26|HP3009340":945.036,"27|336624":3061243.1,"27|HP3009219":637.552,"27|620322":787246.9,"27|HP3009225":4447.289,"27|HP3009227":237.116,"27|HP3009240":237.116,"27|HP3009237":270.063,"27|HP3009239":637.552,"27|306309":148519.2,"27|HP3009226":486.01,"27|HP3009224":600.28,"27|HP3009222":3753.678,"28|620123":1006787.6,"28|HP3009214":1333.056,"28|HP3009213":905.832,"28|HP3009291":847.384,"28|HP3009292":2545.892,"28|620127":426078.7,"28|HP3009211":127.79,"28|HP3009215":1229.332,"28|HP3009212":786.835};
 function loadRecord(){
  const s=STATIONS[+$('station').value];const saved=readSaved();$('energy33').value=saved.energy33??'';
- let lastIncoming=null;currentRows=s.meters.map((m,i)=>{if(m.category==='incoming')lastIncoming=i;return {...m,index:i,active:saved.rows?.[i]?.active??m.defaultActive,prev:(saved.rows?.[i]?.prev!==undefined&&saved.rows[i].prev!==''?saved.rows[i].prev:($('month').value==='2026-12'?(NOV_PREVIOUS[`${$('station').value}|${m.meterNo}`]??''):'')),curr:saved.rows?.[i]?.curr??'',incomingGroup:(m.category==='incoming'?String(i):(lastIncoming===null?String(s.meters.findIndex(x=>x.category==='incoming')):String(lastIncoming)))};});
- renderMeters();recalc();renderSLD();$('saveMsg').textContent=saved.savedAt?'पिछला सेव रिकॉर्ड: '+new Date(saved.savedAt).toLocaleString('en-IN'):($('month').value==='2026-12'?'नवंबर Flow Diagram की ऊपर वाली Row से Previous Reading भरी गई है। सेव करें।':'नया मासिक रिकॉर्ड।');
+ let lastIncoming=null;currentRows=s.meters.map((m,i)=>{if(m.category==='incoming')lastIncoming=i;return {...m,index:i,active:saved.rows?.[i]?.active??m.defaultActive,prev:saved.rows?.[i]?.prev??'',curr:saved.rows?.[i]?.curr??'',incomingGroup:(m.category==='incoming'?String(i):(lastIncoming===null?String(s.meters.findIndex(x=>x.category==='incoming')):String(lastIncoming)))};});
+ renderMeters();recalc();renderSLD();$('saveMsg').textContent=saved.savedAt?'पिछला सेव रिकॉर्ड: '+new Date(saved.savedAt).toLocaleString('en-IN'):'नया मासिक रिकॉर्ड।';
 }
 function renderMeters(){
  $('meterRows').innerHTML=currentRows.map((m,i)=>`<tr>
@@ -167,9 +182,13 @@ function renderSLD(){
 function downloadPDF(){
  saveRecord();
  renderSLD();
- // Ensure diagram is present in the report; browser print dialog offers Save as PDF on Android.
+ const station=STATIONS[+$('station').value];
+ let meta=$('printMeta');
+ if(!meta){meta=document.createElement('div');meta.id='printMeta';$('sldPanel').prepend(meta)}
+ meta.textContent=`BUDHANA ENERGY AUDIT PRO  |  ${station.name}  |  माह: ${$('month').value||'—'}  |  रिपोर्ट दिनांक: ${new Date().toLocaleDateString('en-IN')}`;
  window.print();
 }
+window.addEventListener('afterprint',()=>{const m=$('printMeta');if(m)m.remove()});
 
 function saveRecord(){
  const data={energy33:$('energy33').value,rows:currentRows.map(m=>({active:m.active,prev:m.prev,curr:m.curr,incomingGroup:m.incomingGroup})),savedAt:new Date().toISOString()};
@@ -247,7 +266,6 @@ init();
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-
 const firebaseConfig = {
   apiKey: "AIzaSyCL5mZElYVRqG8DfQYqx693uAPQK_iNh6k",
   authDomain: "energy-acount.firebaseapp.com",
@@ -257,40 +275,83 @@ const firebaseConfig = {
   appId: "1:675818041511:web:651d88c5d80e09ad49ab82",
   measurementId: "G-F2NVCFF10X"
 };
-const $ = id => document.getElementById(id);
-const gate=$('cloudGate'),msg=$('authMessage'),badge=$('cloudBadge'),logout=$('logoutBtn');
-let auth,db,currentUser=null,unsubscribe=null,saveTimer=null,applyingRemote=false,cloudReady=false,localOnly=false;
-const APP_PREFIXES=['beap_v01_','beap_v02_monthly_account_','beap_notings'];
-function appKeys(){return Object.keys(localStorage).filter(k=>APP_PREFIXES.some(p=>k.startsWith(p)));}
-function localPayload(){const data={};for(const k of appKeys()){try{data[k]=localStorage.getItem(k)}catch{}}return data;}
-function mergePayload(remote){let merged={...(remote||{})};for(const k of appKeys()){const v=localStorage.getItem(k);if(v!==null)merged[k]=v;}return merged;}
-function applyPayload(data){applyingRemote=true;try{for(const k of appKeys())localStorage.removeItem(k);for(const k of Object.keys(data||{})){if(APP_PREFIXES.some(p=>k.startsWith(p))&&typeof data[k]==='string')localStorage.setItem(k,data[k]);}location.reload();}finally{applyingRemote=false;}}
-function samePayload(a,b){const ka=Object.keys(a||{}).sort(),kb=Object.keys(b||{}).sort();return ka.length===kb.length&&ka.every((k,i)=>k===kb[i]&&a[k]===b[k]);}
+const $=id=>document.getElementById(id), gate=$('cloudGate'), msg=$('authMessage'), badge=$('cloudBadge'), logout=$('logoutBtn');
+let auth,db,currentUser=null,userRole=null,unsubscribe=null,saveTimer=null,applyingRemote=false,cloudReady=false,localOnly=false,activeStationIndex=null;
+const stationDocId=i=>String(STATIONS[i].serial);
+const stationPrefix=i=>`beap_v01_${i}_`;
+function localStationPayload(i){const data={};const p=stationPrefix(i);for(let n=0;n<localStorage.length;n++){const k=localStorage.key(n);if(k&&k.startsWith(p)){const v=localStorage.getItem(k);if(v!==null)data[k]=v;}}return data;}
+function clearStationCache(i){const p=stationPrefix(i);for(let n=localStorage.length-1;n>=0;n--){const k=localStorage.key(n);if(k&&k.startsWith(p))localStorage.removeItem(k);}}
+function clearOtherStationCaches(keepIndex){for(let n=localStorage.length-1;n>=0;n--){const k=localStorage.key(n);if(k&&k.startsWith('beap_v01_')&&!k.startsWith(stationPrefix(keepIndex)))localStorage.removeItem(k);}}
+function applyStationPayload(i,data){applyingRemote=true;try{clearStationCache(i);for(const [k,v] of Object.entries(data||{})){if(k.startsWith(stationPrefix(i))&&typeof v==='string')localStorage.setItem(k,v);}}finally{applyingRemote=false;}loadRecord();}
 function status(t){if(badge)badge.textContent=t;}
-function queueSave(){if(!currentUser||!db||applyingRemote||localOnly)return;clearTimeout(saveTimer);status('CLOUD: SAVING…');saveTimer=setTimeout(async()=>{try{const ref=doc(db,'users',currentUser.uid,'appData','main');await setDoc(ref,{payload:localPayload(),updatedAt:serverTimestamp(),email:currentUser.email||''},{merge:true});status('CLOUD: SYNCED');}catch(e){status('CLOUD: SAVE ERROR');msg.textContent='Cloud सेव नहीं हुआ: '+e.message;}},900);}
-function startSync(user){currentUser=user;logout.style.display='inline-block';gate.style.display='none';status('CLOUD: CONNECTING…');const ref=doc(db,'users',user.uid,'appData','main');
- getDoc(ref).then(async snap=>{
-   if(!snap.exists()){await setDoc(ref,{payload:localPayload(),updatedAt:serverTimestamp(),email:user.email||''});status('CLOUD: FIRST BACKUP SAVED');}
-   else {const remote=snap.data().payload||{};const merged=mergePayload(remote);const localCount=appKeys().length;const remoteCount=Object.keys(remote).length;
-     if(localCount===0&&remoteCount>0){applyPayload(remote);return;}
-     // Existing local keys are preserved; missing local keys are restored from cloud.
-     let changed=false;for(const [k,v] of Object.entries(remote)){if(localStorage.getItem(k)===null&&APP_PREFIXES.some(p=>k.startsWith(p))){localStorage.setItem(k,v);changed=true;}}
-     if(changed)location.reload();else queueSave();
-   }
-   if(unsubscribe)unsubscribe();
-   unsubscribe=onSnapshot(ref,s=>{if(!s.exists()||!currentUser||applyingRemote)return;const remote=s.data().payload||{};const local=localPayload();if(!samePayload(remote,local)){applyPayload(remote);}else status('CLOUD: LIVE');},e=>{status('CLOUD: RULES / NETWORK ERROR');msg.textContent=e.message;});
- }).catch(e=>{status('CLOUD: SETUP REQUIRED');msg.textContent='Firestore अनुमति/डेटाबेस जाँचें: '+e.message;gate.style.display='flex';});
+function stationRoleIndex(){return userRole?.role==='admin'?null:STATIONS.findIndex(s=>stationDocId(STATIONS.indexOf(s))===String(userRole?.stationId));}
+function applyAccessUI(){
+ const stationSel=$('station'), logSel=$('logStation');
+ if(userRole?.role==='admin'){
+   stationSel.disabled=false; logSel.disabled=false;
+   $('fullBackupBtn').style.display='';
+   $('monthlyAccountPanel').style.display=''; $('notingsPanel').style.display='';
+   $('hero')?.classList.remove('station-user');
+   msg.textContent='Admin Login सफल — सभी 29 बिजलीघर उपलब्ध हैं।';
+ } else {
+   const idx=STATIONS.findIndex((s,i)=>stationDocId(i)===String(userRole?.stationId));
+   if(idx<0)throw new Error('इस अकाउंट की stationId mapping सही नहीं है। Admin से mapping ठीक करवाएँ।');
+   stationSel.value=String(idx);stationSel.disabled=true;
+   logSel.value=String(idx);logSel.disabled=true;
+   clearOtherStationCaches(idx);
+   $('fullBackupBtn').style.display='none';
+   $('monthlyAccountPanel').style.display='none';$('notingsPanel').style.display='none';
+   msg.textContent='स्टेशन Login सफल — '+STATIONS[idx].name+' का डेटा ही उपलब्ध है।';
+ }
 }
-try{const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);cloudReady=true;
- onAuthStateChanged(auth,user=>{if(unsubscribe){unsubscribe();unsubscribe=null;}if(user){msg.textContent='Login सफल: '+(user.email||'');startSync(user);}else{currentUser=null;logout.style.display='none';gate.style.display=localOnly?'none':'flex';status('CLOUD: LOGIN REQUIRED');}});
+async function syncSelectedStation(){
+ if(!currentUser||!userRole||!db)return;
+ const idx=+$('station').value;
+ if(userRole.role!=='admin'&&stationDocId(idx)!==String(userRole.stationId)){status('ACCESS DENIED');return;}
+ if(unsubscribe){unsubscribe();unsubscribe=null;}
+ activeStationIndex=idx;status('CLOUD: CONNECTING…');
+ const ref=doc(db,'stationData',stationDocId(idx),'appData','main');
+ try{
+   const snap=await getDoc(ref);
+   if(snap.exists()){applyStationPayload(idx,snap.data().payload||{});status('CLOUD: SYNCED • '+STATIONS[idx].name);}
+   else {const payload=localStationPayload(idx);await setDoc(ref,{payload,updatedAt:serverTimestamp(),stationName:STATIONS[idx].name,createdBy:currentUser.uid});status('CLOUD: FIRST BACKUP • '+STATIONS[idx].name);}
+   unsubscribe=onSnapshot(ref,s=>{if(!s.exists()||applyingRemote||activeStationIndex!==idx)return;const remote=s.data().payload||{},local=localStationPayload(idx);if(JSON.stringify(remote)!==JSON.stringify(local))applyStationPayload(idx,remote);status('CLOUD: LIVE • '+STATIONS[idx].name);},e=>{status('CLOUD RULE ERROR');msg.textContent='डेटा अनुमति समस्या: '+e.message;});
+ }catch(e){status('CLOUD: ACCESS ERROR');msg.textContent='इस बिजलीघर का डेटा नहीं खुला। Firestore Rules और userRoles mapping जाँचें: '+e.message;}
+}
+function queueSave(){
+ if(!currentUser||!db||!userRole||applyingRemote||localOnly)return;
+ const idx=+$('station').value;
+ if(userRole.role!=='admin'&&stationDocId(idx)!==String(userRole.stationId))return;
+ clearTimeout(saveTimer);status('CLOUD: SAVING…');
+ saveTimer=setTimeout(async()=>{try{
+   const ref=doc(db,'stationData',stationDocId(idx),'appData','main');
+   await setDoc(ref,{payload:localStationPayload(idx),updatedAt:serverTimestamp(),updatedBy:currentUser.uid,stationName:STATIONS[idx].name},{merge:true});
+   status('CLOUD: SYNCED • '+STATIONS[idx].name);
+ }catch(e){status('CLOUD: SAVE ERROR');msg.textContent='Cloud सेव नहीं हुआ: '+e.message;}},800);
+}
+async function startSync(user){
+ currentUser=user;logout.style.display='inline-block';status('CLOUD: ROLE CHECK…');
+ try{
+   const profile=await getDoc(doc(db,'userRoles',user.uid));
+   if(!profile.exists())throw new Error('इस यूज़र की role mapping नहीं मिली। Admin को Firestore में userRoles/'+user.uid+' बनाना होगा।');
+   userRole=profile.data();
+   if(!['admin','station'].includes(userRole.role))throw new Error('role केवल admin या station हो सकती है।');
+   if(userRole.role==='station'&&!userRole.stationId)throw new Error('stationId नहीं मिला।');
+   applyAccessUI();gate.style.display='none';
+   await syncSelectedStation();
+ }catch(e){userRole=null;currentUser=null;status('CLOUD: ROLE NOT SET');msg.textContent=e.message;gate.style.display='flex';await signOut(auth);}
+}
+try{
+ const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);cloudReady=true;
+ onAuthStateChanged(auth,user=>{if(unsubscribe){unsubscribe();unsubscribe=null;}if(user){startSync(user);}else{currentUser=null;userRole=null;activeStationIndex=null;logout.style.display='none';gate.style.display=localOnly?'none':'flex';status('CLOUD: LOGIN REQUIRED');}});
 }catch(e){msg.textContent='Firebase शुरू नहीं हुआ: '+e.message;}
 $('cloudLoginBtn').addEventListener('click',async()=>{const email=$('cloudEmail').value.trim(),password=$('cloudPassword').value;if(!email||!password){msg.textContent='Email और Password भरें।';return;}if(!cloudReady){msg.textContent='Firebase configuration उपलब्ध नहीं है।';return;}msg.textContent='Login जाँच रहे हैं…';try{await signInWithEmailAndPassword(auth,email,password);}catch(e){msg.textContent='Login नहीं हुआ: '+e.message;}});
-$('localOnlyBtn').addEventListener('click',()=>{localOnly=true;gate.style.display='none';status('LOCAL ONLY');});
+$('localOnlyBtn').addEventListener('click',()=>{localOnly=true;gate.style.display='none';status('LOCAL ONLY — CLOUD SYNC OFF');});
 logout.addEventListener('click',async()=>{if(auth)await signOut(auth);localOnly=false;gate.style.display='flex';status('CLOUD: LOGGED OUT');});
-// Catch the app's existing localStorage saves without rewriting its reading forms.
+$('station').addEventListener('change',()=>{if(userRole?.role==='admin')syncSelectedStation();});
 const originalSetItem=Storage.prototype.setItem;
-Storage.prototype.setItem=function(key,value){originalSetItem.call(this,key,value);if(this===localStorage&&APP_PREFIXES.some(p=>String(key).startsWith(p)))queueSave();};
+Storage.prototype.setItem=function(key,value){originalSetItem.call(this,key,value);if(this===localStorage&&String(key).startsWith('beap_v01_'))queueSave();};
 window.addEventListener('online',()=>{if(currentUser)queueSave();});
-window.addEventListener('beforeunload',()=>{if(currentUser&&!applyingRemote){try{clearTimeout(saveTimer);const ref=doc(db,'users',currentUser.uid,'appData','main');setDoc(ref,{payload:localPayload(),updatedAt:serverTimestamp()},{merge:true});}catch{}}});
+window.addEventListener('beforeunload',()=>{if(currentUser&&userRole&&!applyingRemote){try{clearTimeout(saveTimer);const idx=+$('station').value;const ref=doc(db,'stationData',stationDocId(idx),'appData','main');setDoc(ref,{payload:localStationPayload(idx),updatedAt:serverTimestamp()},{merge:true});}catch{}}});
 </script>
 </body></html>
