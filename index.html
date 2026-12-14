@@ -68,11 +68,11 @@ main{max-width:1200px;margin:auto;padding:17px}.hero{display:flex;justify-conten
 <header><div class="brand"><div class="logo">⚡</div><div><h1>BUDHANA ENERGY AUDIT PRO</h1><small>CORE v0.9 • STATION-WISE ACCESS + PDF REPORT</small></div></div><div class="pill" id="cloudBadge">CLOUD: LOGIN REQUIRED</div></header>
 <section id="cloudGate" style="position:fixed;inset:0;z-index:99;background:#030b16ee;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(5px)">
  <div style="width:min(440px,100%);background:linear-gradient(145deg,#0d2542,#091a30);border:1px solid #2b5b83;border-radius:18px;padding:22px;box-shadow:0 20px 60px #0009">
-  <div style="font-size:11px;color:#43d7ff;letter-spacing:2px">BUDHANA ENERGY AUDIT PRO</div><h2 style="margin:8px 0 4px">क्लाउड लॉगिन</h2><p class="muted">अपने बिजलीघर या Admin का अधिकृत Email और Password डालें। स्टेशन लॉगिन में केवल अपना बिजलीघर खुलेगा।</p>
-  <div class="field" style="margin-top:14px"><label>Email</label><input id="cloudEmail" type="email" autocomplete="username" placeholder="अपना ईमेल लिखें"></div>
+  <div style="font-size:11px;color:#43d7ff;letter-spacing:2px">BUDHANA ENERGY AUDIT PRO</div><h2 style="margin:8px 0 4px">क्लाउड लॉगिन</h2><p class="muted">एकमात्र अधिकृत Admin Email से लॉगिन करें। इसी अकाउंट से सभी 29 बिजलीघर खुलेंगे।</p>
+  <div class="field" style="margin-top:14px"><label>Email</label><input id="cloudEmail" type="email" autocomplete="username" value="kumarsaini2613@gmail.com" readonly></div>
   <div class="field" style="margin-top:10px"><label>Password</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="पासवर्ड"></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button id="cloudLoginBtn">Login करें</button><button class="secondary" id="localOnlyBtn" type="button">अभी केवल इस मोबाइल पर खोलें</button></div>
-  <div id="authMessage" class="alert" style="margin-bottom:0">Firebase Authentication चालू होने पर Cloud Login उपलब्ध होगा।</div>
+  <div id="authMessage" class="alert" style="margin-bottom:0">केवल kumarsaini2613@gmail.com से लॉगिन की अनुमति है।</div>
  </div>
 </section>
 <main>
@@ -316,7 +316,7 @@ async function syncSelectedStation(){
    if(snap.exists()){applyStationPayload(idx,snap.data().payload||{});status('CLOUD: SYNCED • '+STATIONS[idx].name);}
    else {const payload=localStationPayload(idx);await setDoc(ref,{payload,updatedAt:serverTimestamp(),stationName:STATIONS[idx].name,createdBy:currentUser.uid});status('CLOUD: FIRST BACKUP • '+STATIONS[idx].name);}
    unsubscribe=onSnapshot(ref,s=>{if(!s.exists()||applyingRemote||activeStationIndex!==idx)return;const remote=s.data().payload||{},local=localStationPayload(idx);if(JSON.stringify(remote)!==JSON.stringify(local))applyStationPayload(idx,remote);status('CLOUD: LIVE • '+STATIONS[idx].name);},e=>{status('CLOUD RULE ERROR');msg.textContent='डेटा अनुमति समस्या: '+e.message;});
- }catch(e){status('CLOUD: ACCESS ERROR');msg.textContent='इस बिजलीघर का डेटा नहीं खुला। Firestore Rules और userRoles mapping जाँचें: '+e.message;}
+ }catch(e){status('CLOUD: ACCESS ERROR');msg.textContent='इस बिजलीघर का डेटा नहीं खुला। Firebase Console में नया single-email firestore.rules Publish करें: '+e.message;}
 }
 function queueSave(){
  if(!currentUser||!db||!userRole||applyingRemote||localOnly)return;
@@ -330,16 +330,16 @@ function queueSave(){
  }catch(e){status('CLOUD: SAVE ERROR');msg.textContent='Cloud सेव नहीं हुआ: '+e.message;}},800);
 }
 async function startSync(user){
- currentUser=user;logout.style.display='inline-block';status('CLOUD: ROLE CHECK…');
+ currentUser=user;logout.style.display='inline-block';status('CLOUD: ACCOUNT CHECK…');
  try{
-   const profile=await getDoc(doc(db,'userRoles',user.uid));
-   if(!profile.exists())throw new Error('इस यूज़र की role mapping नहीं मिली। Admin को Firestore में userRoles/'+user.uid+' बनाना होगा।');
-   userRole=profile.data();
-   if(!['admin','station'].includes(userRole.role))throw new Error('role केवल admin या station हो सकती है।');
-   if(userRole.role==='station'&&!userRole.stationId)throw new Error('stationId नहीं मिला।');
+   // Single-account mode: this exact Firebase Authentication email is the sole Admin.
+   if(String(user.email||'').trim().toLowerCase()!=='kumarsaini2613@gmail.com'){
+     throw new Error('यह ऐप केवल kumarsaini2613@gmail.com अकाउंट से खुलता है।');
+   }
+   userRole={role:'admin',email:user.email};
    applyAccessUI();gate.style.display='none';
    await syncSelectedStation();
- }catch(e){userRole=null;currentUser=null;status('CLOUD: ROLE NOT SET');msg.textContent=e.message;gate.style.display='flex';await signOut(auth);}
+ }catch(e){userRole=null;currentUser=null;status('CLOUD: LOGIN DENIED');msg.textContent=e.message;gate.style.display='flex';await signOut(auth);}
 }
 try{
  const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);cloudReady=true;
