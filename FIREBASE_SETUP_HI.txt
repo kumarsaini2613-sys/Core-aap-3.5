@@ -1,27 +1,91 @@
-BUDHANA ENERGY AUDIT PRO — SINGLE ADMIN LOGIN
+BUDHANA ENERGY AUDIT PRO — SHEET 4 MASTER DATA BUILD
+Build date: 14-Dec-2026
 
-इस अपडेट में लॉगिन को एक ही Firebase Authentication अकाउंट पर रखा गया है:
-kumarsaini2613@gmail.com
+PACKAGE FILES
+1. index.html — current app source, including Sheet 4 master meter data.
+2. firestore.rules — station-wise Firebase security rules.
+3. FIREBASE_SETUP_HI.txt — Hindi deployment and setup instructions.
 
-क्या बदला है
-- userRoles collection / Role Mapping की जरूरत नहीं है।
-- यही एक अकाउंट Admin है और सभी 29 बिजलीघरों का चयन कर सकता है।
-- स्टेशन डेटा का मौजूदा पथ stationData/{serial}/appData/main ही रखा गया है।
-- मीटर मास्टर, MF, रीडिंग, लॉस गणना, PDF और बाकी ऐप फीचर इसी मौजूदा index.html से जारी हैं।
+MASTER DATA SOURCE — IMPORTANT
+Only Sheet4 from "SUBSTATION DETAILS MET NO MF CTR ETC.xlsx" is used.
+The app contains:
+- 29 substations
+- 52 incoming meter groups
+- 170 outgoing feeder entries
+- Source fields: Name of Incoming/Feeders, Meter No., LCTR, CT CONNECTED, and original MF(MWH).
+- The columns "INCOMING SMART METER UPDATED MAY" and "UPDATED MF" are not used.
+- Four MF cells are blank in Sheet4. They remain blank in the app; verify them from the official meter record before entering/calculating readings.
+- The source workbook has blank Meter No./LCTR/CT CONNECTED cells for two rows (S/S and SPARE under FHUGANA); those remain blank.
+- SPARE and S/S rows are inactive by default where indicated in the app. Do not include them in totals unless verified and activated.
+- Transformer capacities and station serials are retained from the current app master. The master meter fields match Sheet4.
 
-अपलोड करने के चरण
-1. पहले पुराने GitHub/वेबसाइट का बैकअप रखें।
-2. ZIP से index.html निकालकर GitHub Pages repository के ROOT में पुराने index.html को replace करें और Commit changes करें।
-3. Firebase Console > Firestore Database > Rules खोलें।
-4. इस ZIP की firestore.rules फाइल का पूरा content Rules में paste करके Publish करें। केवल GitHub पर rules फाइल डालने से Firebase Rules publish नहीं होते।
-5. Firebase Console > Authentication > Sign-in method में Email/Password enabled रखें।
-6. Authentication > Users में kumarsaini2613@gmail.com अकाउंट मौजूद होना चाहिए। उसी अकाउंट का मौजूदा पासवर्ड इस्तेमाल करें। इस पैकेज में पासवर्ड शामिल नहीं है।
-7. वेबसाइट को नए सिरे से खोलें/refresh करें और इसी ईमेल से लॉगिन करें।
+DEPLOYMENT
+1. Keep a backup of the current website and download CSV/JSON backups from devices before replacing files.
+2. Extract this ZIP.
+3. Upload/replace index.html at the ROOT of the GitHub Pages repository. Keep any existing supporting PWA files (manifest, service worker, icons) if they are already in the repository.
+4. Firebase Console > Firestore Database > Rules: paste the complete firestore.rules file and Publish it. Uploading this file to GitHub does NOT publish Firebase Rules.
+5. Firebase Console > Authentication > Sign-in method: Email/Password must be enabled.
+6. Firebase Authentication > Users: Admin and station user accounts must already exist. This app has no public signup.
+7. Firestore > Data: create the first Admin role document manually:
+   Collection: userRoles
+   Document ID: [Admin Firebase Authentication UID]
+   Fields: role = "admin"
+8. Admin creates each station user's role document:
+   Collection: userRoles
+   Document ID: [that station user's Firebase Authentication UID]
+   Fields:
+     role = "station"
+     stationId = "SERIAL"
+   Use the fixed serial mapping below.
+9. Open the published site and sign in. Station users are locked to their assigned station. Admin can select all 29 stations.
 
-महत्वपूर्ण सुरक्षा/डेटा बातें
-- इस नियम में केवल exact email kumarsaini2613@gmail.com को stationData के सभी 29 रिकॉर्ड पढ़ने/लिखने की अनुमति है। दूसरे Firebase Authentication अकाउंट को अनुमति नहीं मिलेगी।
-- किसी दूसरे व्यक्ति को इस अकाउंट का पासवर्ड न दें।
-- userRoles में Admin document बनाना अब आवश्यक नहीं है। पुराना userRoles data delete करने की जरूरत नहीं है।
-- पुराने stationData records नहीं हटाए जाते। ऐप उन्हीं station serial paths से डेटा पढ़ेगा/लिखेगा।
-- अपलोड से पहले स्थानीय रीडिंग और cloud data का backup रखें।
-- यह ZIP ऐप और Firestore Rules का बदलाव है; आपके Firebase/GitHub पर अपने-आप publish नहीं कर सकता।
+FIXED STATION SERIAL MAPPING
+1 BUDHANA RURAL
+2 KHANPUR
+3 PARASOLI
+4 HABBEBPUR
+5 BIRAL
+6 DUNGAR
+7 SARNAWALI
+8 ADAMPUR
+9 GHADI NOWABAD
+10 LUHSANA
+11 MOHDPUR RAISINGH
+12 KAKDA
+13 SORAM
+14 SHAHPUR
+15 KHARAD
+16 SHAHDABBAR
+17 BUDHANA TOWN
+18 FHUGANA
+19 KURAWA
+20 KARODHAMAHAJAN
+21 MINDKALI
+22 ALIPUR ATERNA
+23 JAULLA
+24 KURALSI
+25 VALLEY
+26 ATALI
+27 CHANDEHRI
+28 BHORA KALAN
+29 KURTHAL
+
+DATA SAFETY
+- Do not clear browser/site data; it may contain local readings.
+- Take a backup before first login/deployment.
+- Cloud data path is stationData/{serial}/appData/main.
+- Firestore rules enforce Admin access to all stations and station-user access only to their assigned station.
+- The first Admin role document must be created manually in Firebase Console because no Admin exists yet to authorize that initial role.
+- If any station user's role document has a wrong stationId, the app will deny station access.
+- Existing legacy data under /users/{uid}/appData/main is not automatically migrated into stationData. Do not delete legacy records. Verify/migrate old readings separately if required.
+- Avoid simultaneous edits to the same station/month from multiple devices.
+
+READINGS AND REPORT
+- Energy = (Current reading - Previous reading) × MF.
+- MF is the original Sheet4 MF(MWH), so the app treats meter energy as MWh.
+- Missing MF blocks reliable calculation for that meter until verified.
+- PDF button opens the browser print dialog. Review the resulting PDF before using it as an official report.
+- Verify feeder-to-incoming mapping against the actual SLD/flow diagram before relying on incoming-wise busbar loss. The app's initial mapping is a suggested mapping, not a substitute for checking the approved SLD.
+
+IMPORTANT
+This package is a software update, not a live Firebase deployment. Firebase rules must be published separately and the website must be uploaded by the user. The current Firebase project's live rules/data have not been remotely tested from this package build.

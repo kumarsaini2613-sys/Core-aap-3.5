@@ -1,22 +1,42 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Single-account setup: only this Firebase Authentication email can
-    // read or write any of the 29 station records.
-    function isSoleAdmin() {
-      return request.auth != null
-        && request.auth.token.email == 'kumarsaini2613@gmail.com';
+
+    function signedIn() {
+      return request.auth != null;
     }
 
-    match /stationData/{stationId}/appData/{docId} {
-      allow read, write: if isSoleAdmin();
+    function roleDoc() {
+      return get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data;
     }
 
-    // Role mappings are no longer used by this build.
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/userRoles/$(request.auth.uid))
+        && roleDoc().role == 'admin';
+    }
+
+    function isAssignedStation(stationId) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/userRoles/$(request.auth.uid))
+        && roleDoc().role == 'station'
+        && roleDoc().stationId == stationId;
+    }
+
+    // A user can read only their own role document.
+    // Only an Admin can create/update/delete role mappings.
+    // Create the first Admin role document manually in Firebase Console.
     match /userRoles/{userId} {
-      allow read, write: if false;
+      allow read: if signedIn() && (request.auth.uid == userId || isAdmin());
+      allow create, update, delete: if isAdmin();
     }
 
+    // Admin can access all stations; station users can access only their assigned station.
+    match /stationData/{stationId}/appData/{docId} {
+      allow read, write: if isAdmin() || isAssignedStation(stationId);
+    }
+
+    // Everything else is denied unless explicitly allowed above.
     match /{document=**} {
       allow read, write: if false;
     }
