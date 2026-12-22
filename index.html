@@ -313,8 +313,23 @@ async function syncSelectedStation(){
  const ref=doc(db,'stationData',stationDocId(idx),'appData','main');
  try{
    const snap=await getDoc(ref);
-   if(snap.exists()){applyStationPayload(idx,snap.data().payload||{});status('CLOUD: SYNCED • '+STATIONS[idx].name);}
-   else {const payload=localStationPayload(idx);await setDoc(ref,{payload,updatedAt:serverTimestamp(),stationName:STATIONS[idx].name,createdBy:currentUser.uid});status('CLOUD: FIRST BACKUP • '+STATIONS[idx].name);}
+   const localPayload=localStationPayload(idx);
+   if(snap.exists()){
+     const remotePayload=snap.data().payload||{};
+     // Keep both copies: remote wins on duplicate keys; local-only keys are added.
+     const mergedPayload={...localPayload,...remotePayload};
+     if(Object.keys(localPayload).length){
+       const backup={savedAt:new Date().toISOString(),station:STATIONS[idx].name,payload:localPayload};
+       try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));a.download='LOCAL_BACKUP_'+stationDocId(idx)+'_'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);}catch(e){console.warn('Local backup download unavailable',e);}
+     }
+     if(JSON.stringify(mergedPayload)!==JSON.stringify(remotePayload)){
+       await setDoc(ref,{payload:mergedPayload,updatedAt:serverTimestamp(),updatedBy:currentUser.uid,stationName:STATIONS[idx].name},{merge:true});
+     }
+     applyStationPayload(idx,mergedPayload);status('CLOUD: SYNCED • '+STATIONS[idx].name);
+   } else {
+     await setDoc(ref,{payload:localPayload,updatedAt:serverTimestamp(),stationName:STATIONS[idx].name,createdBy:currentUser.uid});
+     status('CLOUD: FIRST BACKUP • '+STATIONS[idx].name);
+   }
    unsubscribe=onSnapshot(ref,s=>{if(!s.exists()||applyingRemote||activeStationIndex!==idx)return;const remote=s.data().payload||{},local=localStationPayload(idx);if(JSON.stringify(remote)!==JSON.stringify(local))applyStationPayload(idx,remote);status('CLOUD: LIVE • '+STATIONS[idx].name);},e=>{status('CLOUD RULE ERROR');msg.textContent='डेटा अनुमति समस्या: '+e.message;});
  }catch(e){status('CLOUD: ACCESS ERROR');msg.textContent='इस बिजलीघर का डेटा नहीं खुला। Firestore Rules और userRoles mapping जाँचें: '+e.message;}
 }
@@ -329,6 +344,33 @@ function queueSave(){
    status('CLOUD: SYNCED • '+STATIONS[idx].name);
  }catch(e){status('CLOUD: SAVE ERROR');msg.textContent='Cloud सेव नहीं हुआ: '+e.message;}},800);
 }
+async function migrateLegacyReadings(){
+ if(userRole?.role!=='admin'||!currentUser||!db)return;
+ const marker='beap_legacy_station_migration_'+currentUser.uid;
+ if(localStorage.getItem(marker)==='done')return;
+ status('CLOUD: CHECKING OLD READINGS…');
+ const legacyRef=doc(db,'users',currentUser.uid,'appData','main');
+ const legacySnap=await getDoc(legacyRef);
+ if(!legacySnap.exists()){localStorage.setItem(marker,'done');return;}
+ const legacyPayload=legacySnap.data().payload||{};
+ let moved=0;
+ for(let i=0;i<STATIONS.length;i++){
+   const prefix=stationPrefix(i), stationPayload={};
+   for(const [k,v] of Object.entries(legacyPayload))if(k.startsWith(prefix)&&typeof v==='string')stationPayload[k]=v;
+   if(!Object.keys(stationPayload).length)continue;
+   const target=doc(db,'stationData',stationDocId(i),'appData','main');
+   const targetSnap=await getDoc(target);
+   const targetPayload=targetSnap.exists()?(targetSnap.data().payload||{}):{};
+   const merged={...stationPayload,...targetPayload}; // existing station cloud data wins on duplicate keys
+   if(JSON.stringify(merged)!==JSON.stringify(targetPayload)){
+     await setDoc(target,{payload:merged,updatedAt:serverTimestamp(),updatedBy:currentUser.uid,stationName:STATIONS[i].name,legacyMigrated:true},{merge:true});
+     moved++;
+   }
+ }
+ // Keep the legacy document intact. It is deliberately NOT deleted or modified.
+ localStorage.setItem(marker,'done');
+ status('CLOUD: OLD DATA CHECKED • '+moved+' STATIONS');
+}
 async function startSync(user){
  currentUser=user;logout.style.display='inline-block';status('CLOUD: ROLE CHECK…');
  try{
@@ -338,6 +380,7 @@ async function startSync(user){
    if(!['admin','station'].includes(userRole.role))throw new Error('role केवल admin या station हो सकती है।');
    if(userRole.role==='station'&&!userRole.stationId)throw new Error('stationId नहीं मिला।');
    applyAccessUI();gate.style.display='none';
+   await migrateLegacyReadings();
    await syncSelectedStation();
  }catch(e){userRole=null;currentUser=null;status('CLOUD: ROLE NOT SET');msg.textContent=e.message;gate.style.display='flex';await signOut(auth);}
 }

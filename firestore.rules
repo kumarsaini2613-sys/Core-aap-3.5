@@ -31,6 +31,14 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
+
+    // Read-only access to the signed-in user's previous app document for one-time migration.
+    // The legacy document is never deleted or overwritten by the new app.
+    match /users/{userId}/appData/{docId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow write: if false;
+    }
+
     // Admin can access all stations; station users can access only their assigned station.
     match /stationData/{stationId}/appData/{docId} {
       allow read, write: if isAdmin() || isAssignedStation(stationId);
